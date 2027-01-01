@@ -168,12 +168,12 @@ class ECImporter(Importer):
 
                     self._date_from = (
                         datetime.strptime(splits[0], "%d.%m.%Y")
-                        .astimezone(ZoneInfo("Europe/Berlin"))
+                        .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                         .date()
                     )
                     self._date_to = (
                         datetime.strptime(splits[1], "%d.%m.%Y")
-                        .astimezone(ZoneInfo("Europe/Berlin"))
+                        .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                         .date()
                     )
                 elif key == "Saldo":
@@ -252,7 +252,7 @@ class ECImporter(Importer):
                 amount = Amount(_format_number_de(amount), currency)
                 date = (
                     datetime.strptime(date, "%d.%m.%Y")
-                    .astimezone(ZoneInfo("Europe/Berlin"))
+                    .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                     .date()
                 )
 
